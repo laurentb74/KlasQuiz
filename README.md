@@ -1,4 +1,4 @@
-# KlasQuiz — V2
+# KlasQuiz
 
 Plateforme web d'évaluations et de **Quiz en direct** auto-hébergée (**Docker : Nginx + PHP 8.3-FPM Alpine + SQLite**), pensée pour une utilisation fluide **sur ordinateur (PC / salle informatique), tablette ou smartphone** (accès par lien, code session ou QR code à la discrétion du formateur).
 
@@ -26,7 +26,7 @@ Conçue pour les enseignants, formateurs, lycées, CFA et organismes de formatio
 ├── .agents/skills/
 │   ├── klasquiz-create-zip/         # Agent Skill (standard ouvert + script Python) : génère un pack .zip All-in-One
 │   └── klasquiz-create-json/        # Agent Skill sans script (Gemini Web, ChatGPT, Claude…) : génère questions.json V2
-├── kit-exemple-questionnaire/          # Kits de test V2 (kit_test_v2_complet.zip, exemple_anatomie_coeur_poumon.zip) + exemples V1 (CSV, JSON, image)
+├── kit-exemple-questionnaire/          # Kits de test prêts à importer (kit_test_v2_complet.zip, exemple_anatomie_coeur_poumon.zip, exemples CSV/JSON)
 ├── tests/                              # Suite de 27 tests CLI PHP sans dépendance (php tests/run.php)
 ├── .github/workflows/ci.yml            # CI GitHub Actions (php -l, tests PHP, validation skill Python)
 ├── LICENSE                             # Licence PolyForm Noncommercial 1.0.0
@@ -35,7 +35,7 @@ Conçue pour les enseignants, formateurs, lycées, CFA et organismes de formatio
 ├── src/                         # Logique métier hors webroot (jamais exposée via HTTP)
 │   ├── config.php               # Parseur YAML autonome (config.local.yml -> env -> défauts, allow_registration=false par défaut)
 │   ├── bootstrap.php            # Configuration, helpers URL reverse proxy (X-Forwarded-* durcis), logo établissement, protection XSS e()
-│   ├── db.php                   # Connexion SQLite (WAL), schéma V2 (rate_limits, session_version, extra_time_pct) et migration auto V1 -> V2
+│   ├── db.php                   # Connexion SQLite (WAL) et schéma complet (rate_limits, session_version, extra_time_pct)
 │   ├── auth.php                 # Auth multi-formateurs, CSRF, rate_limits SQLite, session_version, invite_code >= 8 car., isolation trainer_id
 │   ├── normalize.php            # Normalisation Unicode + parseurs CSV/JSON des 10 formats
 │   ├── grading.php              # Sorties d'écran par question, notation avancée (partial/negative/manuelle), échéance serveur + 1/3 temps, feedback élève
@@ -198,21 +198,21 @@ location / {
   - Dans un pack `.zip`, les fichiers joints sont rangés sous `files/<nom>` (cohabitation propre même avec un `.csv` ou `.json` à télécharger).
   - Joindre un fichier dans l'éditeur coche automatiquement *Sortie d'écran autorisée* (modifiable librement).
 
-### Kit de test V2 prêt à importer
+### Kit de test prêt à importer
 Le fichier **`kit-exemple-questionnaire/kit_test_v2_complet.zip`** contient un questionnaire complet de **13 questions** (**26,5 pts**, durée globale **20 min**, sans chrono par question) couvrant :
-- les **10 formats V2** (dont `hotspot` rectangulaire et **multi-zones OU** rectangle + cercle sur `schema_zones.png`, et `single` avec `raccourci_clavier.jpg`),
+- les **10 formats de questions** (dont `hotspot` rectangulaire et **multi-zones OU** rectangle + cercle sur `schema_zones.png`, et `single` avec `raccourci_clavier.jpg`),
 - les notations `partial` et `negative`,
 - un **vrai fichier Excel joint** (`files/ventes_trimestre.xlsx`) avec sortie d'écran autorisée (`allow_focus_loss: true`) pour tester le bandeau vert vs les bandeaux rouges.
 
 Le fichier **`kit-exemple-questionnaire/exemple_anatomie_coeur_poumon.zip`** fournit également un exemple dédié de **2 questions `hotspot` en polygone libre** (coordonnées en %).
 
 ### Notation avancée & seuils
-- **`all_or_nothing`** : totalité des points uniquement si exact, sinon `0`.
-- **`partial`** :
-  - `multiple` : `max(0, (bonnes - 0.5 × fausses) / nb_attendues) × points`
-  - `ordering` : `(positions_exactes / total) × points`
-  - `matching` / `fill_blanks` : `(bonnes / total) × points`
-- **`negative`** (`multiple`, `matching`, `fill_blanks`) : `max(0, (bonnes - fausses) / total) × points` (plafonné à `0` minimum par question).
+- **Tout ou rien (`all_or_nothing`)** : l'élève obtient la totalité des points uniquement si sa réponse est 100 % exacte, sinon `0 pt`.
+- **Partiel (`partial`)** *(récompense les réponses en partie justes, jamais en dessous de `0 pt`)* :
+  - **QCM (`multiple`)** : chaque bonne case rapporte sa part des points, et chaque mauvaise case cochée retire l'équivalent d'**une demi-bonne réponse** (évite de tout cocher au hasard). *Ex. sur 2 pts avec 2 bonnes réponses attendues : 1 bonne + 0 fausse = `1 pt` ; 1 bonne + 1 fausse = `0,5 pt`.*
+  - **Classement (`ordering`)** : note proportionnelle au nombre d'éléments placés à la bonne position *(ex. 2 étapes bien placées sur 4 = moitié des points)*.
+  - **Appariement (`matching`) & Texte à trous (`fill_blanks`)** : note proportionnelle au nombre de paires ou de trous exacts *(ex. 3 trous justes sur 4 = 75 % des points)*.
+- **Négatif (`negative`)** (`multiple`, `matching`, `fill_blanks`) : plus strict — chaque mauvaise réponse annule **une bonne réponse entière**, tout en restant plafonné à `0 pt` minimum sur la question *(ex. 1 bonne + 1 fausse = `0 pt`)*.
 - **Correction manuelle (`grade.php`)** : les questions `open` placent la copie en statut **« À corriger »** (`needs_manual_grading = 1`, `passed = NULL`). Dès la saisie des notes manuelles, le score total, la note ramenée et le statut **Acquis / Non acquis** sont recalculés.
 - **Reprise manuelle de toute question auto-corrigée** : dans `grade.php`, la section *Autres questions corrigées automatiquement (ajustables)* propose **Valider (Max)**, **Invalider (0)**, une note personnalisée et un commentaire (réponse texte valide non prévue, clic Hotspot limite…). La note manuelle prévaut même sur une question pénalisée pour sortie d'écran (la trace reste conservée). **Rétablir note auto** annule l'ajustement. Un badge *Ajustée manuellement* signale l'intervention.
 - **Revue visuelle Hotspot** : zones attendues en vert + épingle exacte du clic élève (verte ou rouge), visibles dans `grade.php`, le rapport PDF et la restitution détaillée élève.
@@ -220,9 +220,8 @@ Le fichier **`kit-exemple-questionnaire/exemple_anatomie_coeur_poumon.zip`** fou
 - **Tirage aléatoire (`question_draw_count`)** : permet de tirer N questions aléatoirement par copie à partir d'une banque plus large.
 - **Feedback élève (`feedback_mode`)** : `hidden` (aucune note affichée), `score_only` (note + Acquis/Non acquis), ou `detailed` (correction complète + `explanation` + commentaires correcteur).
 
-### Rétro-compatibilité CSV (`;` UTF-8)
-- V1 (5 ou 7 colonnes) : `type;question;options;correct;points;image;time_limit`
-- V2 (9 ou 11 colonnes) : `type;question;options;correct;points;image;time_limit;config;explanation;attachment;allow_focus_loss`
+### Import / Export CSV (`;` UTF-8)
+- Colonnes supportées : `type;question;options;correct;points;image;time_limit;config;explanation;attachment;allow_focus_loss` *(les colonnes facultatives à droite peuvent être omises pour un QCM simple)*.
 - Astuces CSV : `matching` accepte `Gauche1=>Droite1|Gauche2=>Droite2` ; `fill_blanks` extrait automatiquement les réponses écrites sous la forme `[[mot]]` dans l'énoncé.
 - Pour un export/import **100 % sans perte** des 10 formats, images et fichiers joints, privilégiez l'archive **ZIP (`questions.json` + images + `files/`)**.
 
@@ -313,16 +312,6 @@ Le workflow GitHub Actions [`.github/workflows/ci.yml`](.github/workflows/ci.yml
 - Les coordonnées Hotspot étant en %, le redimensionnement proportionnel ne décale **jamais** les zones.
 - Bouton **« Optimiser les images existantes en WebP »** dans Admin pour convertir rétroactivement les images déjà stockées (références en base mises à jour automatiquement ; les **sessions actives sont ignorées** par défaut pour ne pas perturber une épreuve en cours).
 - Nécessite l'extension PHP `gd` avec WebP (incluse dans le `Dockerfile`) ; sinon, repli transparent sur les images d'origine.
-
----
-
-## Migration automatique V1 → V2
-
-Lors du premier démarrage sur une base SQLite V1 existante (`data/eval.sqlite`), `src/db.php` :
-1. Crée les nouvelles tables (`trainers`, `app_settings`, `questionnaires`, `questionnaire_questions`).
-2. Reconstruit de façon sûre la table `questions` (en préservant tous les IDs et données) pour étendre la contrainte `CHECK` aux 10 types V2.
-3. Ajoute les nouvelles colonnes sur `sessions`, `questions`, `attempts` et `attempt_answers`.
-4. Initialise l'administrateur et rattache les anciennes sessions orphelines à ce compte.
 
 ---
 
