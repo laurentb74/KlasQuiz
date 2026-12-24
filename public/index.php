@@ -57,7 +57,7 @@ $a11yJsVersion = (int) @filemtime(__DIR__ . '/assets/accessibility.js');
       <div class="badge badge-blue" style="margin-bottom: 12px;">Plateforme d'évaluation &amp; quiz en direct</div>
       <h1 class="hero-title">Rejoindre une session</h1>
       <p class="muted hero-subtitle">
-        Scannez le QR code projeté par votre formateur avec votre smartphone, ou saisissez directement votre code d'évaluation ou de quiz en direct ci-dessous.
+        Saisissez votre code de session ci-dessous depuis un ordinateur, une tablette ou un smartphone (ou scannez le QR code projeté par votre formateur).
       </p>
 
       <?php if ($error !== ''): ?>

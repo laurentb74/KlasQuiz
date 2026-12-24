@@ -1,8 +1,14 @@
 # KlasQuiz — V2
 
-Application web d'évaluation en ligne mobile-first conteneurisée (**Nginx + PHP 8.3-FPM Alpine + SQLite**), conçue pour le passage d'évaluations sur smartphone via QR code avec **10 formats de questions**, **Quiz en direct (Entraînement)** synchronisé au tableau façon Kahoot / Wooclap, **multi-formateurs isolés**, **bibliothèque privée de questionnaires**, **logo d'établissement personnalisable**, **suivi temps réel**, **correction automatique / manuelle** et **détection des sorties d'écran côté serveur** (pertes de focus style PIX).
+Plateforme web d'évaluations et de **Quiz en direct** auto-hébergée (**Docker : Nginx + PHP 8.3-FPM Alpine + SQLite**), pensée pour une utilisation fluide **sur ordinateur (PC / salle informatique), tablette ou smartphone** (accès par lien, code session ou QR code à la discrétion du formateur).
 
-100 % autonome (aucun CDN externe) et compatible reverse proxy HTTPS.
+Conçue pour les enseignants, formateurs, lycées, CFA et organismes de formation :
+- **10 formats de questions** (QCU, QCM, Vrai/Faux, Texte, Numérique, Classement, Appariement, Texte à trous, Ouverte, Hotspot cercle / rectangle / polygone / multi-zones OU) + **fichiers joints téléchargeables** (Excel, PDF…).
+- **Deux modes** : **Évaluation notée** (`EVAL-`, suivi temps réel, correction auto/manuelle, reprise manuelle, détection neutre des sorties d'écran façon PIX) et **Quiz en direct — Entraînement** (`LIVE-`, synchronisé au tableau façon Kahoot / Wooclap, sans note officielle).
+- **Inclusive & accessible** : **aménagement 1/3 temps** activable en direct par élève côté formateur (adaptation immédiate du chronomètre) et **mode OpenDyslexic** (police auto-hébergée SIL OFL) activable à tout moment au choix de l'élève.
+- **Prête pour un établissement** : **multi-formateurs strictement isolés**, bibliothèque privée, **logo d'établissement personnalisable**, exports groupés (CSV Excel, PDF unique, Pack ZIP autonome hors ligne), **conversion automatique des images en WebP**, **sauvegarde & restauration sécurisées avec chiffrement optionnel AES-256**, et **génération de questionnaires par IA** (skills Antigravity / Gemini).
+
+100 % autonome (aucun CDN externe), conforme RGPD (purge en 1 clic) et compatible reverse proxy HTTPS.
 
 ---
 
