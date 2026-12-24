@@ -1,0 +1,16 @@
+# Copiez ce fichier vers config.local.yml (ignoré par Git) et modifiez les valeurs secrètes.
+# Les variables d'environnement Docker (.env / Portainer) restent supportées en repli.
+
+app:
+  public_url: ""
+  timezone: "Europe/Paris"
+  cheat_grace_ms: 1000
+
+admin:
+  username: "admin"
+  display_name: "Administrateur"
+  password: "ChangeMe-Admin-2026!"
+
+registration:
+  invite_code: "ChangeMe-Invite-2026"
+  allow_registration: true

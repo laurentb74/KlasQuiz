@@ -1,0 +1,16 @@
+# Modèle de surcharge Docker Compose locale (versionné sur GitHub)
+# Copiez ce fichier vers "docker-compose.override.yml" (ignoré par Git) :
+#   cp docker-compose.override.example.yml docker-compose.override.yml
+#
+# NE COMMITTEZ JAMAIS docker-compose.override.yml ni config.local.yml !
+
+services:
+  php:
+    volumes:
+      # Monte votre configuration locale confidentielle en lecture seule dans PHP
+      - ./config.local.yml:/var/www/html/config.local.yml:ro
+
+  # Optionnel : décommentez pour surcharger le port d'écoute local (par défaut 127.0.0.1:7777:80)
+  # nginx:
+  #   ports: !override
+  #     - "127.0.0.1:8080:80"

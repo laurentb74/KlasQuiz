@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  php-lint-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_sqlite, intl, zip, gd, mbstring
+          coverage: none
+
+      - name: Lint PHP syntax
+        run: find src public tests -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Run PHP CLI test suite
+        run: php tests/run.php
+
+  python-skill-and-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate shell scripts syntax
+        run: |
+          bash -n scripts/backup_etablissement.sh
+          bash -n scripts/restore_backup.sh
+
+      - name: Compile and validate eval ZIP skill & example kits
+        run: |
+          python3 -m py_compile .agents/skills/create-eval-zip/scripts/build_eval_zip.py
+          python3 - <<'PY'
+          import json, os, sys, tempfile, zipfile
+          sys.path.insert(0, ".agents/skills/create-eval-zip/scripts")
+          import build_eval_zip as bz
+
+          # Verify create-eval-json-gemini contains NO executable scripts
+          gemini_dir = ".agents/skills/create-eval-json-gemini"
+          for root, _, files in os.walk(gemini_dir):
+              for fn in files:
+                  assert not fn.endswith((".py", ".sh", ".js")), f"Unexpected script in {gemini_dir}: {fn}"
+
+          # Validate example ZIP kits
+          for zname in ("kit_test_v2_complet.zip", "exemple_anatomie_coeur_poumon.zip"):
+              with tempfile.TemporaryDirectory() as tmp:
+                  with zipfile.ZipFile(os.path.join("kit-exemple-questionnaire", zname)) as z:
+                      z.extractall(tmp)
+                  with open(os.path.join(tmp, "questions.json"), encoding="utf-8") as f:
+                      data = json.load(f)
+                  fdir = os.path.join(tmp, "files")
+                  errs, warns, qs, gt, imgs, atts = bz.validate_package(
+                      data, tmp, fdir if os.path.isdir(fdir) else None
+                  )
+                  assert not errs, f"{zname} errors: {errs}"
+                  assert not warns, f"{zname} warnings: {warns}"
+                  print(f"[OK] {zname}: {len(qs)} questions")
+
+          # Validate questions_exemple.json
+          with open("kit-exemple-questionnaire/questions_exemple.json", encoding="utf-8") as f:
+              data = json.load(f)
+          errs, warns, qs, *_ = bz.validate_package(data, "kit-exemple-questionnaire", None)
+          assert not errs, f"questions_exemple.json errors: {errs}"
+          assert not warns, f"questions_exemple.json warnings: {warns}"
+          print(f"[OK] questions_exemple.json: {len(qs)} questions")
+          PY

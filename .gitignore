@@ -1,0 +1,31 @@
+# Variables d'environnement locales
+.env
+
+# Configuration YAML locale avec secrets (admin password, invite code)
+config.local.yml
+
+# Docker compose supplémentaire spécifique configuration locale
+docker-compose.override.yml
+
+# Bases de données SQLite
+*.sqlite
+*.sqlite-*
+*.db*
+
+# Données persistantes (conserve uniquement data/.gitkeep)
+data/*
+!data/.gitkeep
+
+# Sauvegardes locales établissement
+backups/
+
+# Cache Python
+__pycache__/
+*.pyc
+
+# Dossier agent local
+.agent/
+
+# Fichiers systèmes et éditeurs
+.DS_Store
+Thumbs.db
