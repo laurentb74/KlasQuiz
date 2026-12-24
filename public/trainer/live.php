@@ -50,7 +50,7 @@ $livePageGuide = getPageGuide('live');
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quiz en direct — <?= e((string) $session['code']) ?> — site WEB d'éval</title>
+  <title>Quiz en direct — <?= e((string) $session['code']) ?> — KlasQuiz</title>
   <link rel="stylesheet" href="/assets/style.css?v=<?= $cssVer ?>">
 </head>
 <body class="live-projector-body">

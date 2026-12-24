@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Suite de tests CLI PHP sans dépendance externe pour "site WEB d'éval".
+ * Suite de tests CLI PHP sans dépendance externe pour "KlasQuiz".
  * Usage :
  *   php tests/run.php
  *   docker compose exec php php /var/www/html/tests/run.php

@@ -50,14 +50,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $allowRegistration) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inscription formateur — site WEB d'éval</title>
+  <title>Inscription formateur — KlasQuiz</title>
   <link rel="stylesheet" href="/assets/style.css?v=<?= (int) @filemtime(dirname(__DIR__) . '/assets/style.css') ?>">
 </head>
 <body>
   <header class="app-header">
     <div class="brand">
       <?= renderBrandBadge() ?>
-      <span>site WEB d'éval — Espace formateur</span>
+      <span>KlasQuiz — Espace formateur</span>
     </div>
     <a class="btn btn-secondary btn-sm" href="/trainer/login.php">
       <svg class="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>

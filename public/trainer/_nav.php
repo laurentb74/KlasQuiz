@@ -235,7 +235,7 @@ $_navFormatsGuide = !empty($_navPageGuide['include_formats']) ? getQuestionForma
   <div class="trainer-topbar-inner">
     <a class="brand" href="/trainer/library.php" style="text-decoration:none;">
       <?= renderBrandBadge() ?>
-      <span>site WEB d'éval</span>
+      <span>KlasQuiz</span>
     </a>
 
     <nav class="trainer-nav-links" aria-label="Navigation formateur">

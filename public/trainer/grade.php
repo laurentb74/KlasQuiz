@@ -158,7 +158,7 @@ $navActive = 'import';
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Correction manuelle — <?= e($session['code']) ?> — site WEB d'éval</title>
+  <title>Correction manuelle — <?= e($session['code']) ?> — KlasQuiz</title>
   <link rel="stylesheet" href="/assets/style.css?v=<?= (int) @filemtime(dirname(__DIR__) . '/assets/style.css') ?>">
   <style>
     .grade-card {

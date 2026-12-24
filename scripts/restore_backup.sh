@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Restauration complète et vérifiée d'une sauvegarde "site WEB d'éval".
+# Restauration complète et vérifiée d'une sauvegarde "KlasQuiz".
 # Usage :
 #   bash scripts/restore_backup.sh [--yes] <sauvegarde_etablissement_YYYYMMDD_HHMMSS.zip>
 

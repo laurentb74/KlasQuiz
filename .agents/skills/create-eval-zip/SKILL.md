@@ -1,15 +1,15 @@
 ---
 name: create-eval-zip
 description: >-
-  Crée un pack `.zip` All-in-One prêt à importer dans l'application web-evaluation
+  Crée un pack `.zip` All-in-One prêt à importer dans l'application KlasQuiz (web-evaluation)
   (questions.json V2 + images + fichiers joints à télécharger) à partir de supports
   de cours et des indications du formateur. Utiliser cette skill lorsque
   l'utilisateur demande de générer un questionnaire, un QCM, une évaluation ou
-  un fichier ZIP importable pour web-evaluation à partir d'un cours, d'un document
+  un fichier ZIP importable pour KlasQuiz (web-evaluation) à partir d'un cours, d'un document
   ou d'un thème donné.
 ---
 
-# Création rapide d'un pack ZIP d'évaluation (web-evaluation V2)
+# Création rapide d'un pack ZIP d'évaluation (KlasQuiz (web-evaluation) V2)
 
 Transforme des supports de cours et des consignes formateur en un fichier `.zip` directement importable dans `/trainer/library.php` ou `/trainer/import.php`.
 

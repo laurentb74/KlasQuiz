@@ -1,4 +1,4 @@
-# Image PHP 8.3-FPM Alpine pour "site WEB d'éval"
+# Image PHP 8.3-FPM Alpine pour "KlasQuiz"
 # Inclut SQLite (pdo_sqlite), Intl (Normalizer pour accents UTF-8), Zip (ZipArchive), GD (WebP/JPEG/PNG), mbstring et OPcache
 FROM php:8.3-fpm-alpine
 

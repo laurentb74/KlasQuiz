@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Sauvegarde intégrale automatisable (cron) de l'établissement "site WEB d'éval".
+# Sauvegarde intégrale automatisable (cron) de l'établissement "KlasQuiz".
 # Usage :
 #   bash scripts/backup_etablissement.sh [--with-config] [--encrypt] [--out-dir backups]
 
@@ -171,7 +171,7 @@ with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
                 cfg_included.append(cfg)
     db_sha = sha256_file(snap_path)
     manifest = {
-        "app": "site WEB d'éval",
+        "app": "KlasQuiz",
         "format": "establishment-backup-v1",
         "created_at": created_at,
         "db_sha256": db_sha,
@@ -183,7 +183,7 @@ with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
     }
     zf.writestr("manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2))
     restaur_txt = (
-        "SAUVEGARDE INTEGRALE - site WEB d'eval\n"
+        "SAUVEGARDE INTEGRALE - KlasQuiz\n"
         f"Date : {created_at}\n"
         f"Empreinte SHA-256 SQLite : {db_sha}\n"
         f"Secrets serveur inclus : {'OUI' if cfg_included else 'NON'}\n\n"

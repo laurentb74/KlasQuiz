@@ -1,4 +1,4 @@
-# Stack Docker "site WEB d'éval" : Nginx + PHP 8.3-FPM (Alpine) + SQLite
+# Stack Docker "KlasQuiz" : Nginx + PHP 8.3-FPM (Alpine) + SQLite
 # Déployable via `docker compose up -d --build` ou Portainer Stacks.
 # Les secrets peuvent être fournis via config.local.yml (monté en :ro via docker-compose.override.yml)
 # ou via les variables d'environnement ci-dessous.

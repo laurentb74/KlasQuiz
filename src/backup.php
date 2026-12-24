@@ -207,7 +207,7 @@ function createEstablishmentBackupZip(PDO $pdo, ?string $encryptionPassword = nu
         $addedImports = addDirToBackupZip($zip, IMPORTS_DIR, 'imports');
 
         $manifest = [
-            'app' => "site WEB d'éval",
+            'app' => 'KlasQuiz',
             'format' => 'establishment-backup-v1',
             'created_at' => nowIso(),
             'timezone' => date_default_timezone_get(),
@@ -228,7 +228,7 @@ function createEstablishmentBackupZip(PDO $pdo, ?string $encryptionPassword = nu
         $zip->addFromString('manifest.json', json_encode($manifest, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) ?: '{}');
 
         $readmeTxt = <<<TXT
-SAUVEGARDE INTEGRALE — site WEB d'eval
+SAUVEGARDE INTEGRALE — KlasQuiz
 Date : {$manifest['created_at']} ({$manifest['timezone']})
 SHA-256 database/eval.sqlite : {$dbSha256}
 

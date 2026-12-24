@@ -1,4 +1,4 @@
-# site WEB d'éval — V2
+# KlasQuiz — V2
 
 Application web d'évaluation en ligne mobile-first conteneurisée (**Nginx + PHP 8.3-FPM Alpine + SQLite**), conçue pour le passage d'évaluations sur smartphone via QR code avec **10 formats de questions**, **Quiz en direct (Entraînement)** synchronisé au tableau façon Kahoot / Wooclap, **multi-formateurs isolés**, **bibliothèque privée de questionnaires**, **logo d'établissement personnalisable**, **suivi temps réel**, **correction automatique / manuelle** et **détection des sorties d'écran côté serveur** (pertes de focus style PIX).
 

@@ -34,7 +34,7 @@ $initialLiveState = $session !== null ? (string) ($session['live_state'] ?? 'lob
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><?= $session ? e($session['title']) . ' — Quiz en direct' : 'Quiz en direct — site WEB d\'éval' ?></title>
+  <title><?= $session ? e($session['title']) . ' — Quiz en direct' : 'Quiz en direct — KlasQuiz' ?></title>
   <link rel="stylesheet" href="/assets/style.css?v=<?= $cssVersion ?>">
   <script src="/assets/accessibility.js?v=<?= $a11yJsVersion ?>"></script>
 </head>
@@ -43,7 +43,7 @@ $initialLiveState = $session !== null ? (string) ($session['live_state'] ?? 'lob
   <header class="app-header">
     <a class="brand" href="/index.php" style="text-decoration:none;">
       <?= renderBrandBadge() ?>
-      <span>site WEB d'éval</span>
+      <span>KlasQuiz</span>
     </a>
   </header>
   <main class="live-student-shell" style="margin-top: 24px;">

@@ -1,4 +1,4 @@
-# Référence du format `questions.json` V2 (web-evaluation)
+# Référence du format `questions.json` V2 (KlasQuiz)
 
 > **IMPORTANT :** Respectez **EXACTEMENT** les noms de clés en anglais ci-dessous. N'utilisez **JAMAIS** de clés inventées ou traduites (`titre`, `id`, `enonce`, `reponses`, `bonne_reponse`, `duree`, `bareme`, `explication`).
 

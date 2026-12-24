@@ -1,4 +1,4 @@
-# Référence du format `questions.json` V2 (web-evaluation)
+# Référence du format `questions.json` V2 (KlasQuiz)
 
 Structure racine recommandée :
 

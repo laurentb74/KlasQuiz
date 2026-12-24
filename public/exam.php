@@ -305,7 +305,7 @@ $a11yJsVersion = (int) @filemtime(__DIR__ . '/assets/accessibility.js');
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><?= $session ? e($session['title']) . ' — site WEB d\'éval' : 'Évaluation — site WEB d\'éval' ?></title>
+  <title><?= $session ? e($session['title']) . ' — KlasQuiz' : 'Évaluation — KlasQuiz' ?></title>
   <link rel="stylesheet" href="/assets/style.css?v=<?= $cssVersion ?>">
   <script src="/assets/accessibility.js?v=<?= $a11yJsVersion ?>"></script>
 </head>
@@ -314,7 +314,7 @@ $a11yJsVersion = (int) @filemtime(__DIR__ . '/assets/accessibility.js');
   <header class="app-header">
     <a class="brand" href="/index.php" style="text-decoration:none;">
       <?= renderBrandBadge() ?>
-      <span>site WEB d'éval</span>
+      <span>KlasQuiz</span>
     </a>
   </header>
   <main class="container" style="margin-top: 24px;">
@@ -546,7 +546,7 @@ $a11yJsVersion = (int) @filemtime(__DIR__ . '/assets/accessibility.js');
   <header class="app-header">
     <a class="brand" href="/index.php" style="text-decoration:none;">
       <?= renderBrandBadge() ?>
-      <span>site WEB d'éval</span>
+      <span>KlasQuiz</span>
     </a>
     <div class="actions-inline">
       <button type="button" class="btn btn-secondary btn-sm dyslexic-toggle-btn" data-dyslexic-toggle aria-pressed="false" title="Activer ou désactiver la police OpenDyslexic (confort de lecture)">

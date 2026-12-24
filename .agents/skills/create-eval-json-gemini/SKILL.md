@@ -2,7 +2,7 @@
 name: create-eval-json-gemini
 description: >-
   Génère un fichier questions.json V2 strictement valide (sans script Python)
-  prêt à télécharger et importer dans l'application web-evaluation à partir de
+  prêt à télécharger et importer dans l'application KlasQuiz (web-evaluation) à partir de
   supports de cours ou d'un Notebook Gemini. Conçu spécialement pour Gemini Web
   (gemini.google.com) qui n'accepte pas les compétences contenant du code
   exécutable.

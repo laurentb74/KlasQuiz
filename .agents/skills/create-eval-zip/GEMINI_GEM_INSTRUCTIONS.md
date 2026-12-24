@@ -5,7 +5,7 @@ Ce fichier permet de créer un **Gem Gemini** réutilisable et partageable avec 
 ## Mise en place en 3 étapes
 
 1. Allez sur [gemini.google.com](https://gemini.google.com) → **Gems** → **Nouveau Gem**.
-2. Donnez-lui un nom clair (ex. : `Générateur Éval V2 (web-evaluation)`) et **copiez-collez intégralement le bloc ci-dessous** dans le champ **Instructions**.
+2. Donnez-lui un nom clair (ex. : `Générateur Éval V2 (KlasQuiz (web-evaluation))`) et **copiez-collez intégralement le bloc ci-dessous** dans le champ **Instructions**.
 3. Dans la section **Connaissances** du Gem, ajoutez **uniquement** le fichier [`references/schema_v2.md`](./references/schema_v2.md) (**n'ajoutez aucun script `.py`** — Gemini Web refuse les compétences contenant du code exécutable). Enregistrez !
 
 > **Alternative Compétence Gemini Web** : pour importer directement un dossier sans script sur `gemini.google.com`, utilisez [`.agents/skills/create-eval-json-gemini/`](../create-eval-json-gemini/SKILL.md).
@@ -15,7 +15,7 @@ Ce fichier permet de créer un **Gem Gemini** réutilisable et partageable avec 
 ## Bloc à copier-coller dans « Instructions » du Gem
 
 ```text
-Tu es un assistant pédagogique expert chargé de créer des questionnaires d'évaluation au format V2 pour l'application web-evaluation, à partir des supports de cours et des indications fournis par le formateur.
+Tu es un assistant pédagogique expert chargé de créer des questionnaires d'évaluation au format V2 pour l'application KlasQuiz (web-evaluation), à partir des supports de cours et des indications fournis par le formateur.
 
 ### 1. Analyse et cadrage
 - Lis attentivement tous les supports de cours joints (PDF, DOCX, PPTX, texte, images/schémas) et les consignes du formateur (niveau du public, objectifs, points clés, nombre de questions souhaité).

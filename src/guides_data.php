@@ -213,7 +213,7 @@ function getPageGuide(string $pageKey): array
     return [
         'key' => 'guide',
         'title' => 'Guide complet & recherche',
-        'subtitle' => 'Toute la documentation de site WEB d\'éval au même endroit.',
+        'subtitle' => 'Toute la documentation de KlasQuiz au même endroit.',
         'url' => '/trainer/guide.php',
         'intro' => 'Cette page regroupe les concepts essentiels, le détail des 10 formats de questions (avec les formes Hotspot), le guide de chaque écran formateur et une FAQ pratique.',
         'sections' => [
@@ -688,7 +688,7 @@ function getAllPageGuides(): array
                     'items' => [
                         [
                             'label' => 'Personnaliser le logo',
-                            'text' => 'Importez un fichier PNG, JPG, WebP ou GIF (max 2 Mo). Il est optimisé automatiquement en WebP (max 600 px, transparence et GIF animés préservés) et remplace immédiatement le badge bleu par défaut « É » sur toutes les pages élèves, formateurs, Quiz en direct et rapports PDF.',
+                            'text' => 'Importez un fichier PNG, JPG, WebP ou GIF (max 2 Mo). Il est optimisé automatiquement en WebP (max 600 px, transparence et GIF animés préservés) et remplace immédiatement le badge bleu par défaut « K » sur toutes les pages élèves, formateurs, Quiz en direct et rapports PDF.',
                         ],
                         [
                             'label' => 'Optimisation automatique des images (WebP)',
@@ -777,7 +777,7 @@ function getGeneralGuideCoreConcepts(): array
         ],
         [
             'title' => '8. Multi-formateurs, code d\'invitation & logo d\'établissement',
-            'text' => 'Chaque formateur dispose de son propre compte isolé (créé manuellement par l\'admin ou via auto-inscription protégée par code d\'invitation). Depuis Administration, l\'admin peut remplacer le badge bleu « É » par le logo de l\'établissement (PNG/JPG/WebP/GIF, max 2 Mo) sur toute la plateforme et les PDF.',
+            'text' => 'Chaque formateur dispose de son propre compte isolé (créé manuellement par l\'admin ou via auto-inscription protégée par code d\'invitation). Depuis Administration, l\'admin peut remplacer le badge bleu « K » par le logo de l\'établissement (PNG/JPG/WebP/GIF, max 2 Mo) sur toute la plateforme et les PDF.',
             'keywords' => 'multi formateurs compte invite code invitation admin logo etablissement branding',
         ],
         [
@@ -944,7 +944,7 @@ function getGeneralFaq(): array
         ],
         [
             'theme' => 'Sécurité & administration',
-            'q' => 'Comment remplacer le badge bleu « É » par le logo de mon établissement ?',
+            'q' => 'Comment remplacer le badge bleu « K » par le logo de mon établissement ?',
             'a' => 'Avec un compte administrateur, ouvrez « Admin » puis la section « Logo d\'établissement ». Importez un fichier PNG, JPG, WebP ou GIF (2 Mo max) : le nouveau logo s\'applique aussitôt à toutes les pages élèves, formateurs, Quiz en direct et rapports PDF.',
             'keywords' => 'logo etablissement badge branding remplacer admin',
         ],

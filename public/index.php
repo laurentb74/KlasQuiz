@@ -31,7 +31,7 @@ $a11yJsVersion = (int) @filemtime(__DIR__ . '/assets/accessibility.js');
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>site WEB d'éval — Accès évaluation ou quiz en direct</title>
+  <title>KlasQuiz — Accès évaluation ou quiz en direct</title>
   <link rel="stylesheet" href="/assets/style.css?v=<?= $cssVersion ?>">
   <script src="/assets/accessibility.js?v=<?= $a11yJsVersion ?>"></script>
 </head>
@@ -39,7 +39,7 @@ $a11yJsVersion = (int) @filemtime(__DIR__ . '/assets/accessibility.js');
   <header class="app-header">
     <a class="brand" href="/index.php" style="text-decoration:none;">
       <?= renderBrandBadge() ?>
-      <span>site WEB d'éval</span>
+      <span>KlasQuiz</span>
     </a>
     <div class="actions-inline">
       <button type="button" class="btn btn-secondary btn-sm dyslexic-toggle-btn" data-dyslexic-toggle aria-pressed="false" title="Activer ou désactiver la police OpenDyslexic (confort de lecture)">

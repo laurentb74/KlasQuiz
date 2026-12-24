@@ -112,7 +112,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         } elseif ($action === 'delete_brand_logo') {
             deleteCustomBrandLogo();
-            $flashSuccess = 'Logo personnalisé supprimé : retour au badge par défaut « É ».';
+            $flashSuccess = 'Logo personnalisé supprimé : retour au badge par défaut « K ».';
         } elseif ($action === 'optimize_existing_images') {
             if (!isWebpOptimizationAvailable()) {
                 $flashError = 'L\'extension PHP GD/WebP n\'est pas disponible sur ce serveur.';
@@ -238,7 +238,7 @@ $navActive = 'admin';
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Administration — site WEB d'éval</title>
+  <title>Administration — KlasQuiz</title>
   <link rel="stylesheet" href="/assets/style.css?v=<?= (int) @filemtime(dirname(__DIR__) . '/assets/style.css') ?>">
   <style>
     .admin-kpis {
@@ -485,14 +485,14 @@ $navActive = 'admin';
       <!-- Identité & Logo de l'établissement -->
       <section id="logo-etablissement" class="card">
         <h2 class="card-title">Identité &amp; Logo de l'établissement</h2>
-        <p class="muted" style="margin-top:0;">Remplace le badge par défaut « É » sur toutes les pages élèves, formateurs, Quiz en direct et rapports PDF.</p>
+        <p class="muted" style="margin-top:0;">Remplace le badge par défaut « K » sur toutes les pages élèves, formateurs, Quiz en direct et rapports PDF.</p>
 
         <div class="brand-preview-box">
           <?= renderBrandBadge() ?>
           <div style="display:flex; flex-direction:column; gap:2px;">
-            <strong style="font-size:1rem;">site WEB d'éval</strong>
+            <strong style="font-size:1rem;">KlasQuiz</strong>
             <span class="muted" style="font-size:0.8rem;">
-              <?= $brandLogoUrl !== null ? 'Logo personnalisé actif' : 'Badge par défaut (« É »)' ?>
+              <?= $brandLogoUrl !== null ? 'Logo personnalisé actif' : 'Badge par défaut (« K »)' ?>
             </span>
           </div>
         </div>
@@ -516,14 +516,14 @@ $navActive = 'admin';
         </form>
 
         <?php if ($brandLogoUrl !== null): ?>
-          <form method="post" action="/trainer/admin.php" style="margin-top:14px;" onsubmit="return confirm('Supprimer le logo personnalisé et revenir au badge « É » ?');">
+          <form method="post" action="/trainer/admin.php" style="margin-top:14px;" onsubmit="return confirm('Supprimer le logo personnalisé et revenir au badge « K » ?');">
             <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
             <input type="hidden" name="action" value="delete_brand_logo">
             <button class="btn btn-danger btn-sm" type="submit"
                     data-tooltip-title="Supprimer le logo"
-                    data-tooltip="Efface le logo personnalisé et restaure le badge bleu « É » par défaut.">
+                    data-tooltip="Efface le logo personnalisé et restaure le badge bleu « K » par défaut.">
               <?= trainerSvg('trash', 14) ?>
-              <span>Revenir au badge « É »</span>
+              <span>Revenir au badge « K »</span>
             </button>
           </form>
         <?php endif; ?>
@@ -640,7 +640,7 @@ $navActive = 'admin';
           <div class="admin-kpi-lbl"><?= e(formatBackupBytes((int) $backupStats['files_bytes'])) ?> (Excel, PDF, etc.)</div>
         </div>
         <div class="admin-kpi" style="box-shadow:none; background:var(--surface-alt);">
-          <div class="admin-kpi-val" style="font-size:1.15rem;"><?= $backupStats['has_custom_logo'] ? 'Logo perso.' : 'Badge « É »' ?></div>
+          <div class="admin-kpi-val" style="font-size:1.15rem;"><?= $backupStats['has_custom_logo'] ? 'Logo perso.' : 'Badge « K »' ?></div>
           <div class="admin-kpi-lbl">Identité visuelle incluse</div>
         </div>
       </div>

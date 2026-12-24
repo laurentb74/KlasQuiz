@@ -28,7 +28,7 @@ $cssVer = (int) @filemtime(dirname(__DIR__) . '/assets/style.css');
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Guide complet — site WEB d'éval</title>
+  <title>Guide complet — KlasQuiz</title>
   <link rel="stylesheet" href="/assets/style.css?v=<?= $cssVer ?>">
 </head>
 <body>
@@ -43,7 +43,7 @@ $cssVer = (int) @filemtime(dirname(__DIR__) . '/assets/style.css');
           <span>Documentation intégrée</span>
         </span>
       </div>
-      <h1 style="margin:0 0 6px; font-size:1.65rem;">Guide complet — site WEB d'éval</h1>
+      <h1 style="margin:0 0 6px; font-size:1.65rem;">Guide complet — KlasQuiz</h1>
       <p class="muted" style="margin:0 0 16px; max-width:740px;">
         Tout comprendre rapidement : concepts clés, les 10 formats de questions (avec les 3 formes Hotspot et le multi-zones OU), le mode d'emploi détaillé de chaque écran et les réponses aux questions fréquentes.
       </p>

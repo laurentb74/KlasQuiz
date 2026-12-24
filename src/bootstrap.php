@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Bootstrap commun de l'application "site WEB d'éval".
+ * Bootstrap commun de l'application "KlasQuiz".
  * Situé hors du répertoire public/ afin d'empêcher tout accès HTTP direct.
  */
 
@@ -293,7 +293,7 @@ function getCustomBrandLogoUrl(): ?string
 }
 
 /**
- * Génère le badge de marque (logo personnalisé ou pastille par défaut « É »).
+ * Génère le badge de marque (logo personnalisé ou pastille par défaut « K »).
  */
 function renderBrandBadge(string $alt = "Logo de l'établissement"): string
 {
@@ -301,7 +301,7 @@ function renderBrandBadge(string $alt = "Logo de l'établissement"): string
     if ($url !== null) {
         return '<span class="brand-badge is-custom"><img src="' . e($url) . '" alt="' . e($alt) . '" class="brand-logo-img"></span>';
     }
-    return '<span class="brand-badge" aria-hidden="true">É</span>';
+    return '<span class="brand-badge" aria-hidden="true">K</span>';
 }
 
 /**
