@@ -6,7 +6,7 @@ Conçue pour les enseignants, formateurs, lycées, CFA et organismes de formatio
 - **10 formats de questions** (QCU, QCM, Vrai/Faux, Texte, Numérique, Classement, Appariement, Texte à trous, Ouverte, Hotspot cercle / rectangle / polygone / multi-zones OU) + **fichiers joints téléchargeables** (Excel, PDF…).
 - **Deux modes** : **Évaluation notée** (`EVAL-`, suivi temps réel, correction auto/manuelle, reprise manuelle, détection neutre des sorties d'écran façon PIX) et **Quiz en direct — Entraînement** (`LIVE-`, synchronisé au tableau façon Kahoot / Wooclap, sans note officielle).
 - **Inclusive & accessible** : **aménagement 1/3 temps** activable en direct par élève côté formateur (adaptation immédiate du chronomètre) et **mode OpenDyslexic** (police auto-hébergée SIL OFL) activable à tout moment au choix de l'élève.
-- **Prête pour un établissement** : **multi-formateurs strictement isolés**, bibliothèque privée, **logo d'établissement personnalisable**, exports groupés (CSV Excel, PDF unique, Pack ZIP autonome hors ligne), **conversion automatique des images en WebP**, **sauvegarde & restauration sécurisées avec chiffrement optionnel AES-256**, et **génération de questionnaires par IA** (skills Antigravity / Gemini).
+- **Prête pour un établissement** : **multi-formateurs strictement isolés**, bibliothèque privée, **logo d'établissement personnalisable**, exports groupés (CSV Excel, PDF unique, Pack ZIP autonome hors ligne), **conversion automatique des images en WebP**, **sauvegarde & restauration sécurisées avec chiffrement optionnel AES-256**, et **génération de questionnaires par IA** (Agent Skills standards compatibles Antigravity, Claude Code, Codex, Cursor, Gemini, ChatGPT…).
 
 100 % autonome (aucun CDN externe), conforme RGPD (purge en 1 clic) et compatible reverse proxy HTTPS.
 
@@ -24,8 +24,8 @@ Conçue pour les enseignants, formateurs, lycées, CFA et organismes de formatio
 ├── Dockerfile                          # PHP 8.3-FPM Alpine (25 workers, max_execution_time=120, perms 770/660) + pdo_sqlite, intl, zip, gd (WebP), opcache
 ├── .gitignore                          # Ignore config.local.yml, docker-compose.override.yml, .env, data/*, *.sqlite*
 ├── .agents/skills/
-│   ├── create-eval-zip/             # Skill Antigravity (avec script Python) : génère un pack .zip All-in-One
-│   └── create-eval-json-gemini/     # Compétence Gemini Web (0 script) : génère questions.json V2 via bouton ↓
+│   ├── create-eval-zip/             # Agent Skill (standard ouvert + script Python) : génère un pack .zip All-in-One
+│   └── create-eval-json-gemini/     # Agent Skill sans script (Gemini Web / assistants web) : génère questions.json V2
 ├── kit-exemple-questionnaire/          # Kits de test V2 (kit_test_v2_complet.zip, exemple_anatomie_coeur_poumon.zip) + exemples V1 (CSV, JSON, image)
 ├── tests/                              # Suite de 27 tests CLI PHP sans dépendance (php tests/run.php)
 ├── .github/workflows/ci.yml            # CI GitHub Actions (php -l, tests PHP, validation skill Python)
@@ -258,13 +258,14 @@ Mode synchronisé façon Kahoot / Wooclap (code `LIVE-XXXXXX`), idéal pour rév
 
 ---
 
-## Génération de questionnaires par IA (Skill Antigravity & Gemini Gem)
+## Génération de questionnaires par IA (Agent Skills standards)
 
-Le dossier [`.agents/skills/create-eval-zip/`](.agents/skills/create-eval-zip/) fournit tout le nécessaire pour générer rapidement des packs `.zip` importables (10 formats V2, durée globale réaliste sans chrono par question, mode 1 étape ou validation question par question) :
+Les compétences fournies dans `.agents/skills/` suivent le format ouvert **Agent Skills** (`SKILL.md` + `references/` + `scripts/`) et fonctionnent dans la plupart des assistants IA modernes (10 formats V2, durée globale réaliste sans chrono par question, mode 1 étape ou validation question par question) :
 
-- **Dans Antigravity** : la skill est découverte automatiquement via [`SKILL.md`](.agents/skills/create-eval-zip/SKILL.md) (avec [`scripts/build_eval_zip.py`](.agents/skills/create-eval-zip/scripts/build_eval_zip.py) pour valider et empaqueter le `.zip`).
-- **Dans Gemini (`gemini.google.com`)** : utilisez le guide prêt à copier-coller [`GEMINI_GEM_INSTRUCTIONS.md`](.agents/skills/create-eval-zip/GEMINI_GEM_INSTRUCTIONS.md) pour créer un **Gem** réutilisable en joignant [`references/schema_v2.md`](.agents/skills/create-eval-zip/references/schema_v2.md) dans ses connaissances.
-- **Compétence Gemini Web sans script** : Gemini Web refuse les compétences contenant du code exécutable. Le dossier [`.agents/skills/create-eval-json-gemini/`](.agents/skills/create-eval-json-gemini/) (`SKILL.md` + `references/schema_v2.md`, **0 script**) génère un `questions.json` V2 strictement valide, téléchargeable via le bouton ↓ de Gemini, à importer directement (avec vos images) dans l'éditeur ou la bibliothèque.
+- **Agents avec exécution de scripts** *(Antigravity, Claude Code, Codex, Cursor, Gemini CLI…)* : utilisez [`.agents/skills/create-eval-zip/`](.agents/skills/create-eval-zip/) (`SKILL.md` + [`scripts/build_eval_zip.py`](.agents/skills/create-eval-zip/scripts/build_eval_zip.py)) pour valider et assembler directement le pack `.zip` complet.
+- **Assistants web sans exécution de script** *(Gemini Web / Gems, ChatGPT Custom GPT, Claude Projects, Mistral…)* :
+  - Compétence dédiée **0 script** : [`.agents/skills/create-eval-json-gemini/`](.agents/skills/create-eval-json-gemini/) (`SKILL.md` + `references/schema_v2.md`), génère un `questions.json` V2 strictement valide à importer directement (avec vos images) dans l'éditeur ou la bibliothèque.
+  - Guide prêt à copier-coller : [`GEMINI_GEM_INSTRUCTIONS.md`](.agents/skills/create-eval-zip/GEMINI_GEM_INSTRUCTIONS.md) + [`references/schema_v2.md`](.agents/skills/create-eval-zip/references/schema_v2.md) dans les connaissances de votre assistant web.
 
 > Après génération, pensez à **ouvrir le questionnaire dans l'éditeur** pour une dernière relecture (zones Hotspot, variantes de réponses, barème).
 
