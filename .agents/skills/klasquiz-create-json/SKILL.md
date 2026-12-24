@@ -1,5 +1,5 @@
 ---
-name: create-eval-json-gemini
+name: klasquiz-create-json
 description: >-
   Génère un fichier questions.json V2 strictement valide (sans script Python)
   prêt à télécharger et importer dans l'application KlasQuiz (web-evaluation) à partir de
@@ -12,7 +12,7 @@ description: >-
 
 Transforme des supports de cours (PDF, DOCX, PPTX, texte, Notebook, images/schémas) et les consignes du formateur en un **unique bloc `questions.json` V2 strictement valide**, prêt à être téléchargé via le bouton **`↓` (Télécharger)** de Gemini Web puis importé dans `/trainer/library.php` ou `/trainer/import.php`.
 
-> Cette compétence ne contient **aucun script exécutable** : elle fonctionne nativement sur `gemini.google.com`. (Pour générer un `.zip` complet automatiquement avec Python, utilisez `create-eval-zip` dans Antigravity.)
+> Cette compétence ne contient **aucun script exécutable** : elle fonctionne nativement dans tous les assistants web sans terminal (`gemini.google.com`, ChatGPT, Claude, Mistral…). (Pour générer un `.zip` complet automatiquement avec Python dans un agent avec terminal, utilisez `klasquiz-create-zip`.)
 
 ## Règles essentielles (STRICTES)
 

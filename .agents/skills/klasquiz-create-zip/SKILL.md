@@ -1,5 +1,5 @@
 ---
-name: create-eval-zip
+name: klasquiz-create-zip
 description: >-
   Crée un pack `.zip` All-in-One prêt à importer dans l'application KlasQuiz (web-evaluation)
   (questions.json V2 + images + fichiers joints à télécharger) à partir de supports
@@ -67,7 +67,7 @@ Ajoutez ensuite **+15 % à +20 %** de marge de lecture/relecture, puis arrondiss
 Écrivez `questions.json` dans un dossier de travail temporaire (avec les images et fichiers joints éventuels), puis exécutez le script de validation et d'empaquetage :
 
 ```bash
-python3 .agents/skills/create-eval-zip/scripts/build_eval_zip.py \
+python3 .agents/skills/klasquiz-create-zip/scripts/build_eval_zip.py \
   --json /chemin/questions.json \
   --images-dir /chemin/dossier-images \
   --files-dir /chemin/dossier-fichiers \

@@ -828,9 +828,9 @@ function getGeneralFaq(): array
         ],
         [
             'theme' => 'Création & formats',
-            'q' => 'Quelle différence entre la skill Antigravity ZIP et la compétence Gemini Web ?',
-            'a' => 'La skill Antigravity (`create-eval-zip`) exécute un script Python qui valide le schéma V2 et assemble directement un pack `.zip` complet (questions.json + images + fichiers joints dans files/). La compétence Gemini Web (`create-eval-json-gemini`) fonctionne sans script et génère uniquement un fichier `questions.json` V2 prêt à importer avec vos images.',
-            'keywords' => 'skill antigravity gemini web json zip generateur',
+            'q' => 'Quelle différence entre la skill ZIP (`klasquiz-create-zip`) et la skill JSON sans script (`klasquiz-create-json`) ?',
+            'a' => 'La skill `klasquiz-create-zip` (pour agents avec terminal : Antigravity, Claude Code, Codex, Cursor, Gemini CLI…) exécute un script Python qui valide le schéma V2 et assemble directement un pack `.zip` complet (questions.json + images + fichiers joints dans files/). La skill `klasquiz-create-json` fonctionne sans script (Gemini Web / Gems, ChatGPT, Claude, Mistral…) et génère un fichier `questions.json` V2 prêt à importer avec vos images.',
+            'keywords' => 'skill agent skills antigravity claude codex cursor gemini chatgpt web json zip generateur klasquiz',
         ],
 
         // Thème 2 : Passation & sorties d'écran

@@ -8,7 +8,7 @@ Ce fichier permet de créer un **Gem Gemini** réutilisable et partageable avec 
 2. Donnez-lui un nom clair (ex. : `Générateur Éval V2 (KlasQuiz (web-evaluation))`) et **copiez-collez intégralement le bloc ci-dessous** dans le champ **Instructions**.
 3. Dans la section **Connaissances** du Gem, ajoutez **uniquement** le fichier [`references/schema_v2.md`](./references/schema_v2.md) (**n'ajoutez aucun script `.py`** — Gemini Web refuse les compétences contenant du code exécutable). Enregistrez !
 
-> **Alternative Compétence Gemini Web** : pour importer directement un dossier sans script sur `gemini.google.com`, utilisez [`.agents/skills/create-eval-json-gemini/`](../create-eval-json-gemini/SKILL.md).
+> **Alternative Agent Skill sans script** : pour importer directement un dossier sans script (ex. sur `gemini.google.com`), utilisez [`.agents/skills/klasquiz-create-json/`](../klasquiz-create-json/SKILL.md).
 
 ---
 

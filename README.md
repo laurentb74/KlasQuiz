@@ -24,8 +24,8 @@ Conçue pour les enseignants, formateurs, lycées, CFA et organismes de formatio
 ├── Dockerfile                          # PHP 8.3-FPM Alpine (25 workers, max_execution_time=120, perms 770/660) + pdo_sqlite, intl, zip, gd (WebP), opcache
 ├── .gitignore                          # Ignore config.local.yml, docker-compose.override.yml, .env, data/*, *.sqlite*
 ├── .agents/skills/
-│   ├── create-eval-zip/             # Agent Skill (standard ouvert + script Python) : génère un pack .zip All-in-One
-│   └── create-eval-json-gemini/     # Agent Skill sans script (Gemini Web / assistants web) : génère questions.json V2
+│   ├── klasquiz-create-zip/         # Agent Skill (standard ouvert + script Python) : génère un pack .zip All-in-One
+│   └── klasquiz-create-json/        # Agent Skill sans script (Gemini Web, ChatGPT, Claude…) : génère questions.json V2
 ├── kit-exemple-questionnaire/          # Kits de test V2 (kit_test_v2_complet.zip, exemple_anatomie_coeur_poumon.zip) + exemples V1 (CSV, JSON, image)
 ├── tests/                              # Suite de 27 tests CLI PHP sans dépendance (php tests/run.php)
 ├── .github/workflows/ci.yml            # CI GitHub Actions (php -l, tests PHP, validation skill Python)
@@ -262,10 +262,10 @@ Mode synchronisé façon Kahoot / Wooclap (code `LIVE-XXXXXX`), idéal pour rév
 
 Les compétences fournies dans `.agents/skills/` suivent le format ouvert **Agent Skills** (`SKILL.md` + `references/` + `scripts/`) et fonctionnent dans la plupart des assistants IA modernes (10 formats V2, durée globale réaliste sans chrono par question, mode 1 étape ou validation question par question) :
 
-- **Agents avec exécution de scripts** *(Antigravity, Claude Code, Codex, Cursor, Gemini CLI…)* : utilisez [`.agents/skills/create-eval-zip/`](.agents/skills/create-eval-zip/) (`SKILL.md` + [`scripts/build_eval_zip.py`](.agents/skills/create-eval-zip/scripts/build_eval_zip.py)) pour valider et assembler directement le pack `.zip` complet.
+- **Agents avec exécution de scripts** *(Antigravity, Claude Code, Codex, Cursor, Gemini CLI…)* : utilisez [`.agents/skills/klasquiz-create-zip/`](.agents/skills/klasquiz-create-zip/) (`SKILL.md` + [`scripts/build_eval_zip.py`](.agents/skills/klasquiz-create-zip/scripts/build_eval_zip.py)) pour valider et assembler directement le pack `.zip` complet.
 - **Assistants web sans exécution de script** *(Gemini Web / Gems, ChatGPT Custom GPT, Claude Projects, Mistral…)* :
-  - Compétence dédiée **0 script** : [`.agents/skills/create-eval-json-gemini/`](.agents/skills/create-eval-json-gemini/) (`SKILL.md` + `references/schema_v2.md`), génère un `questions.json` V2 strictement valide à importer directement (avec vos images) dans l'éditeur ou la bibliothèque.
-  - Guide prêt à copier-coller : [`GEMINI_GEM_INSTRUCTIONS.md`](.agents/skills/create-eval-zip/GEMINI_GEM_INSTRUCTIONS.md) + [`references/schema_v2.md`](.agents/skills/create-eval-zip/references/schema_v2.md) dans les connaissances de votre assistant web.
+  - Compétence dédiée **0 script** : [`.agents/skills/klasquiz-create-json/`](.agents/skills/klasquiz-create-json/) (`SKILL.md` + `references/schema_v2.md`), génère un `questions.json` V2 strictement valide à importer directement (avec vos images) dans l'éditeur ou la bibliothèque.
+  - Guide prêt à copier-coller : [`WEB_ASSISTANT_INSTRUCTIONS.md`](.agents/skills/klasquiz-create-zip/WEB_ASSISTANT_INSTRUCTIONS.md) + [`references/schema_v2.md`](.agents/skills/klasquiz-create-zip/references/schema_v2.md) dans les connaissances de votre assistant web.
 
 > Après génération, pensez à **ouvrir le questionnaire dans l'éditeur** pour une dernière relecture (zones Hotspot, variantes de réponses, barème).
 

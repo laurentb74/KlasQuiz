@@ -39,19 +39,19 @@ jobs:
           bash -n scripts/backup_etablissement.sh
           bash -n scripts/restore_backup.sh
 
-      - name: Compile and validate eval ZIP skill & example kits
+      - name: Compile and validate KlasQuiz ZIP skill & example kits
         run: |
-          python3 -m py_compile .agents/skills/create-eval-zip/scripts/build_eval_zip.py
+          python3 -m py_compile .agents/skills/klasquiz-create-zip/scripts/build_eval_zip.py
           python3 - <<'PY'
           import json, os, sys, tempfile, zipfile
-          sys.path.insert(0, ".agents/skills/create-eval-zip/scripts")
+          sys.path.insert(0, ".agents/skills/klasquiz-create-zip/scripts")
           import build_eval_zip as bz
 
-          # Verify create-eval-json-gemini contains NO executable scripts
-          gemini_dir = ".agents/skills/create-eval-json-gemini"
-          for root, _, files in os.walk(gemini_dir):
+          # Verify klasquiz-create-json contains NO executable scripts
+          json_skill_dir = ".agents/skills/klasquiz-create-json"
+          for root, _, files in os.walk(json_skill_dir):
               for fn in files:
-                  assert not fn.endswith((".py", ".sh", ".js")), f"Unexpected script in {gemini_dir}: {fn}"
+                  assert not fn.endswith((".py", ".sh", ".js")), f"Unexpected script in {json_skill_dir}: {fn}"
 
           # Validate example ZIP kits
           for zname in ("kit_test_v2_complet.zip", "exemple_anatomie_coeur_poumon.zip"):
